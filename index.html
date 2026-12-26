@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هديتك يا أحلى حاجة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#2a0208;--deep:#5c0614;--red:#c8102e;--gold:#f6c65b;--snow:#f5f9ff;--pine:#14633f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(#2a0208,#6e0819 35%,#3d030d 70%,#7a0a1d);color:var(--snow);font-family:Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);text-shadow:0 0 24px #f6c65b88;line-height:1.5}
+h1{font-size:clamp(2.4rem,9vw,6rem)}h2{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:28px}
+section{min-height:90vh;padding:60px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+button{font:700 1.15rem Tajawal,sans-serif;background:var(--red);color:#fff;border:2px solid var(--gold);border-radius:40px;padding:12px 28px;cursor:pointer;margin:8px}
+button:hover{transform:scale(1.07)}
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(#a30f28,#2a0208);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s,transform 1s}
+#intro.gone{opacity:0;transform:scale(1.6);pointer-events:none}
+.env{font-size:8rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-18px) rotate(5deg)}}
+#santa{position:fixed;top:6%;left:0;z-index:6;font-size:3.2rem;white-space:nowrap;direction:ltr;pointer-events:none;animation:fly 14s linear infinite}
+@keyframes fly{0%{transform:translate(-320px,0)}25%{transform:translate(25vw,35px)}50%{transform:translate(50vw,-10px)}75%{transform:translate(75vw,40px)}100%{transform:translate(110vw,0)}}
+#santa span{display:inline-block;transform:scaleX(-1)}
+html{scroll-behavior:smooth}
+#tree{object-fit:contain;width:min(92vw,520px);height:600px;max-height:75vh}
+.card{max-width:720px;background:var(--snow);color:#3b0d18;border-radius:18px;padding:36px 24px;border:10px double var(--red);box-shadow:0 0 60px #f6c65b66;font-size:1.3rem;line-height:2.2;min-height:480px}
+.card h2{color:var(--red);text-shadow:none}
+#type{white-space:pre-line}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;max-width:1000px}
+.photo{background:#fff;color:#3b0d18;padding:10px 10px 6px;width:min(80vw,280px);cursor:pointer;box-shadow:0 14px 30px #0008;transform:rotate(-4deg);transition:transform .35s;font:700 1.1rem 'Aref Ruqaa',serif}
+.photo:nth-child(even){transform:rotate(4deg)}.photo:hover{transform:rotate(0) scale(1.1);position:relative;z-index:2}
+.photo div{aspect-ratio:1;background:#dde6f3;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px}
+.photo img{width:100%;height:100%;object-fit:cover}
+#zoom{position:fixed;inset:0;background:#000d;z-index:15;display:none;align-items:center;justify-content:center}
+#zoom img{max-width:94%;max-height:90%}
+.reasons{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px}
+.reason{width:260px;min-height:150px;background:var(--pine);border:2px solid var(--gold);font-size:1.25rem;line-height:1.8;margin:0;border-radius:18px}
+.reason.open{background:var(--red)}
+#gift{font-size:9rem;background:none;border:0;animation:bob 1.2s infinite}
+#secret{display:none;font:700 clamp(1.8rem,6vw,3.2rem)/1.8 'Aref Ruqaa',serif;color:var(--gold)}
+#mute{position:fixed;bottom:14px;left:14px;z-index:12;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+h2:not(.card h2)::after{content:"";display:block;width:120px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));width:100%;max-width:940px;justify-items:center}
+.photo,.photo:nth-child(even){transform:none;border:2px solid var(--gold);border-radius:10px;width:100%;max-width:290px}
+.photo:hover{transform:translateY(-10px)}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));width:100%}
+.reason,.reason.open{width:100%;border-radius:14px;background:#ffffff14;transition:background .5s,transform .3s}
+.reason.open{background:var(--red)}
+.reason:hover{transform:translateY(-6px)}
+.ico{width:1em;height:1em;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.reason .ico{font-size:3rem}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="env"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></div>
+  <h2 id="hello"></h2>
+  <button id="open">افتحي هديتك</button>
+</div>
+<canvas id="fx"></canvas>
+<div id="santa">🦌🦌🦌<span>🛷</span>🎅</div>
+
+<section>
+  <h1 id="title"></h1>
+  <p style="font-size:1.4rem">أحلى حاجة طلعت بيها من السنة دي</p>
+  <canvas id="tree"></canvas>
+</section>
+
+<section><div class="card"><h2>كارت ليكي إنتي بس</h2><p id="type"></p></div></section>
+
+<section><h2>حكايتنا في صور</h2><div class="gallery" id="gallery"></div></section>
+
+<section><h2>دوسي واعرفي بحبك ليه</h2><div class="reasons" id="reasons"></div></section>
+
+<section>
+  <h2>بابا نويل سابلك حاجة</h2>
+  <button id="gift" aria-label="افتحي الهدية"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 7 7 6 7 4.5S10 2 12 7c2-5 5-4 5-2.5S15 7 12 7"/></svg></button>
+  <p id="secret">إنتي أجمل حاجة خلقها ربنا ❤️<br>كل سنة وإنتي معايا<br>يا حبيبتي</p>
+</section>
+
+<div id="zoom"><img alt=""></div>
+<button id="mute">🔊</button>
+
+<script>
+// ===== غيّر هنا =====
+const HER = "حبيبتي";   // اسمها أو دلعها
+const ME = "حبيبك";     // اسمك
+const PHOTOS = [        // الملف ، الكلام اللي تحت الصورة
+  ["1.jpg","أول حكايتنا"],["2.jpg","ضحكتك دي"],["3.jpg","يوم مش هنساه"],
+  ["4.jpg","أنا وإنتي"],["5.jpg","أحلى صدفة"],["6.jpg","ولسه اللي جاي"]];
+const LETTER = `يا ${HER}،
+السنة دي كان فيها أيام حلوة وأيام تقيلة، بس وجودك خلاها كلها تستاهل.
+لو سألوني طلعت بإيه من السنة دي، هقول طلعت بيكي، وده كفاية عليا أوي.
+إنتي أجمل حاجة خلقها ربنا، ضحكتك بتنور يومي، وصوتك بيطمني، وقربك بيحسسني إني في بيتي.
+نفسي كل سنة جاية تبدأ وإيدي في إيدك.
+كل سنة وإنتي معايا يا أحلى هدية ❤️
+${ME}`;
+const REASONS = ["عشان ضحكتك بتصلّح أي يوم وحش","عشان قلبك أبيض من التلج ده","عشان بتفهميني من غير ما أتكلم",
+  "عشان بتصدقي فيا حتى وأنا مش مصدق","عشان معاكي بكون على طبيعتي","عشان إنتي إنتي، ومفيش منك اتنين"];
+// ====================
+
+const $ = s => document.querySelector(s);
+$("#hello").textContent = "عندك رسالة يا " + HER;
+$("#title").textContent = "كل سنة وإنتي معايا يا " + HER;
+
+PHOTOS.forEach(([src,cap])=>{
+  const f=document.createElement("figure"); f.className="photo";
+  const box=document.createElement("div"), img=new Image();
+  img.alt=cap; img.onerror=()=>box.textContent="📷 "+src; img.src=src; box.append(img);
+  f.append(box,cap);
+  f.onclick=()=>{if(img.naturalWidth){$("#zoom img").src=src;$("#zoom").style.display="flex";burst(innerWidth/2,innerHeight/2)}};
+  $("#gallery").append(f);
+});
+$("#zoom").onclick=()=>$("#zoom").style.display="none";
+
+REASONS.forEach(t=>{
+  const b=document.createElement("button"); b.className="reason"; b.innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14.5 12 20 12 20Z"/></svg>';
+  b.onclick=e=>{b.textContent=t;b.classList.add("open");burst(e.clientX,e.clientY)};
+  $("#reasons").append(b);
+});
+
+// تلج + ألعاب نارية + قلوب
+const fx=$("#fx"), c=fx.getContext("2d");
+let W,H,flakes=[],bits=[];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*d;fx.height=H*d;fx.style.width=W+"px";fx.style.height=H+"px";c.setTransform(d,0,0,d,0,0)}
+size(); addEventListener("resize",size);
+for(let i=0;i<220;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,p:Math.random()*6});
+function burst(x,y){
+  const col=["#f6c65b","#ff4d6d","#fff"][Math.random()*3|0];
+  for(let i=0;i<70;i++){const a=Math.random()*6.28,s=Math.random()*6+1;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70,col})}
+}
+function heart(x,y){bits.push({x,y,vx:Math.random()-.5,vy:-1.5,l:50,h:1,col:"#ff4d6d"})}
+
+// شجرة 3D من نور
+const tc=$("#tree"), t=tc.getContext("2d");
+tc.width=520; tc.height=600;
+function tree(time){
+  t.clearRect(0,0,520,600);
+  t.fillStyle="#6b3f22"; t.fillRect(240,520,40,60);
+  for(let i=0;i<520;i++){
+    const k=i/520, a=i*.55+time/1400, r=k*210*(.75+.25*((k*6)%1));
+    const x=260+Math.cos(a)*r, z=Math.sin(a), y=60+k*470+z*k*30;
+    const lamp=i%9===0;
+    t.globalAlpha=.55+.45*(z+1)/2;
+    t.fillStyle=lamp?["#f6c65b","#ff2e4d","#fff"][(i/9+(time/500|0))%3]:(i%2?"#2fbf71":"#14804a");
+    t.shadowColor=t.fillStyle; t.shadowBlur=lamp?18:0;
+    t.beginPath(); t.arc(x,y,lamp?7:5+k*5,0,7); t.fill();
+  }
+  t.globalAlpha=1; t.shadowBlur=30; t.shadowColor=t.fillStyle="#f6c65b";
+  t.font="60px serif"; t.textAlign="center"; t.fillText("★",260,70); t.shadowBlur=0;
+}
+
+let last=0;
+function loop(time){
+  const dt=last?Math.min((time-last)/16.7,3):1; last=time;
+  if(bits.length>900)bits.splice(0,bits.length-900);
+  c.clearRect(0,0,W,H);
+  c.fillStyle="#fff";
+  flakes.forEach(f=>{f.y+=f.r*.45*dt;f.x+=Math.sin(time/900+f.p)*.5*dt;if(f.y>H){f.y=-5;f.x=Math.random()*W}
+    c.globalAlpha=.8;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()});
+  bits=bits.filter(b=>(b.l-=dt)>0);
+  bits.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(!b.h)b.vy+=.07*dt;c.globalAlpha=Math.min(1,b.l/35);c.fillStyle=b.col;
+    if(b.h){c.font="18px serif";c.fillText("❤",b.x,b.y)}else{c.beginPath();c.arc(b.x,b.y,2.5,0,7);c.fill()}});
+  c.globalAlpha=1;
+  tree(time);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// موسيقى: music.mp3 لو موجود، وإلا Jingle Bells متولّدة
+const song=new Audio("music.mp3"); song.loop=true;
+let ac,timer,n=0,muted=false;
+const F={C:523,D:587,E:659,F:698,G:784};
+const notes="E E E2 E E E2 E G C D E4 F F F F F E E E E D D E D2 G2 E E E2 E E E2 E G C D E4 F F F F F E E E G G F D C4".split(" ");
+function synth(){
+  if(timer)return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  const play=()=>{
+    const s=notes[n++%notes.length], d=(+s.slice(1)||1)*.25;
+    [1,2].forEach(m=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=F[s[0]]*m;
+      g.gain.setValueAtTime(.18/m/m,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.15);
+      o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.2)});
+    timer=setTimeout(play,d*1000);
+  };
+  play();
+}
+song.onerror=()=>{if($("#intro").classList.contains("gone"))synth()};
+
+$("#open").onclick=()=>{
+  $("#intro").classList.add("gone"); $("#mute").style.display="block";
+  song.error?synth():song.play().catch(synth);
+  for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6),i*300);
+};
+$("#mute").onclick=()=>{
+  muted=!muted; song.muted=muted; if(ac)muted?ac.suspend():ac.resume();
+  $("#mute").textContent=muted?"🔇":"🔊";
+};
+
+// ظهور ناعم مع النزول
+const seen=new IntersectionObserver(list=>list.forEach(x=>{
+  if(!x.isIntersecting)return; seen.unobserve(x.target);
+  x.target.animate([{opacity:0,translate:"0 50px"},{opacity:1,translate:"0 0"}],{duration:900,easing:"cubic-bezier(.2,.8,.2,1)"});
+}),{threshold:.15});
+document.querySelectorAll("h2:not(#hello),.photo,.reason,.card").forEach(el=>seen.observe(el));
+
+// الكتابة حرف حرف
+new IntersectionObserver((e,o)=>{
+  if(!e[0].isIntersecting)return; o.disconnect();
+  const chars=[...LETTER]; let i=0;
+  const id=setInterval(()=>{$("#type").textContent=chars.slice(0,++i).join("");if(i>=chars.length)clearInterval(id)},45);
+},{threshold:.3}).observe($(".card"));
+
+$("#gift").onclick=()=>{
+  $("#gift").style.display="none"; $("#secret").style.display="block";
+  for(let i=0;i<25;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H),i*200);
+};
+</script>
+</body>
+</html>
